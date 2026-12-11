@@ -1,26 +1,68 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* FJAG brand, taken from Patrick's site and the prototypes */
+@theme {
+  --color-forest: #40671d;
+  --color-forest-dark: #2f4d15;
+  --color-gold: #b8863b;
+  --color-cream: #f5f2ec;
+  --color-paper: #fffdf9;
+  --color-line: #e4dfd2;
+  --color-ink: #23262b;
+  --color-muted: #6e6a5d;
+  --font-sans: var(--font-public-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), Georgia, serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-cream);
+  color: var(--color-ink);
+}
+
+@utility card {
+  @apply rounded-xl border border-line bg-white p-5;
+}
+
+@utility btn {
+  @apply inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-sm font-semibold transition disabled:opacity-50;
+}
+
+@utility btn-primary {
+  @apply btn bg-gold text-white hover:brightness-95;
+}
+
+@utility btn-secondary {
+  @apply btn border border-line bg-white text-ink hover:bg-cream;
+}
+
+@utility btn-danger {
+  @apply btn border border-red-200 bg-white text-red-700 hover:bg-red-50;
+}
+
+@utility input {
+  @apply w-full rounded-lg border border-line bg-white px-3 py-2 text-sm outline-none focus:border-forest focus:ring-2 focus:ring-forest/20;
+}
+
+@utility field-label {
+  @apply mb-1 block text-xs font-semibold uppercase tracking-wide text-muted;
+}
+
+@utility h1 {
+  @apply font-serif text-3xl font-bold text-forest;
+}
+
+@utility h2 {
+  @apply font-serif text-xl font-bold text-forest;
+}
+
+@utility chip {
+  @apply inline-block whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold;
+}
+
+@utility th {
+  @apply px-3 py-2 text-left text-xs font-semibold uppercase tracking-wide text-muted;
+}
+
+@utility td {
+  @apply px-3 py-3 text-sm;
 }
